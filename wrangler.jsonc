@@ -1,0 +1,33 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "feedback-dashboard",
+	"main": "src/index.js",
+	"compatibility_date": "2026-04-22",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": ["nodejs_compat"],
+
+	// D1 Database — permanent storage for all feedback (like a cloud spreadsheet)
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "feedback-db",
+			"database_id": "541e0e40-a054-43b9-8deb-e49f1a095657"
+		}
+	],
+
+	// KV Storage — caches dashboard results for 5 minutes (like a sticky note that expires)
+	"kv_namespaces": [
+		{
+			"binding": "FEEDBACK_CACHE",
+			"id": "470887e4bf074de1b71272068f3f03b8"
+		}
+	],
+
+	// Workers AI — runs the AI sentiment model on your feedback text
+	"ai": {
+		"binding": "AI"
+	}
+}
